@@ -1,36 +1,220 @@
-:root{
-      --bg:#0b1020;
-      --card:#f01724;
-      --muted:#9aa4d2;
-      --accent:#7c5cff;
-      --glass: rgba(255,255,255,0.04);
-      --glass-2: rgba(255,255,255,0.02);
-      color-scheme: dark;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%;margin:0;background:radial-gradient(1200px 600px at 10% 10%, rgba(255,92,120,0.08), transparent), radial-gradient(900px 500px at 90% 90%, rgba(190,30,250,0.03), transparent), var(--bg); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
-    .wrap{max-width:1000px;margin:48px auto;padding:32px}
-    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .brand{display:flex;align-items:center;gap:12px}
-    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#00c8a0);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:36px;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
-    h1{margin:0;font-size:28px}
-    p.lead{margin:6px 0 0;color:var(--muted)}
-    .hero{margin-top:28px;width:100%}
-    .card{background:linear-gradient(180deg,var(--glass),var(--glass-2));border-radius:14px;padding:20px;color:#e6eef8;box-shadow:0 6px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
-    .intro h2{margin:0 0 8px;font-size:20px}
-    .ctas{display:flex;gap:10px;margin-top:16px}
-    .btn{padding:10px 14px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.06);cursor:pointer;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-    .btn.primary{background:linear-gradient(90deg,var(--accent),#00c8a0);color: #06121a;font-weight:700;border:none}
-    .meta{font-size:13px;color:var(--muted);margin-top:12px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
-    .project{padding:14px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03)}
-    .project h3{margin:0 0 6px;font-size:16px}
-    .project p{margin:0;color:var(--muted);font-size:13px}
-    footer{margin-top:30px;padding:18px;border-radius:12px;background:transparent;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
-    @media (max-width:880px){.hero{width:100%}}
-    .bg-canvas{position:fixed;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0.45}
-    .small-note{font-size:13px;color:var(--muted)}
-    .chip{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:13px}
-	.TC{display:none;} .BWC:has(a.WC:hover)>.TC{display:block;} 
-	.WC:hover{color:red;}
+:root {
+  /* Define la variable utilizada como color principal de fondo. */
+  --bg: #0b1020;
+  /* Define una variable de color reservada para tarjetas. */
+  --card: #f01724;
+  /* Define el color usado para textos secundarios y menos destacados. */
+  --muted: #9aa4d2;
+  /* Define el color violeta usado como acento principal. */
+  --accent: #7c5cff;
+  /* Define el blanco transparente empleado para el efecto de cristal. */
+  --glass: rgba(255,255,255,0.04);
+  /* Define una transparencia adicional y más suave para el cristal. */
+  --glass-2: rgba(255,255,255,0.02);
+  /* Indica que la interfaz utiliza preferentemente el esquema oscuro. */
+  color-scheme: dark;
+  /* Establece la familia tipografica y alternativas compatibles. */
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Hace que el ancho de los elementos incluya padding y bordes. */
+* { box-sizing: border-box; }
+
+/* Ocupa toda la altura y elimina margenes predeterminados de pagina. */
+html, body {
+  height: 100%;
+  margin: 0;
+  /* Crea dos fondos radiantes sobre el color principal de la pagina. */
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(255,92,120,0.08), transparent),
+    radial-gradient(900px 500px at 90% 90%, rgba(190,30,250,0.03), transparent),
+    var(--bg);
+  /* Mejora el suavizado del texto en navegadores WebKit y macOS. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Limita el contenido a 1000 pixeles y lo centra con espacio exterior. */
+.wrap {
+  max-width: 1000px;
+  margin: 48px auto;
+  padding: 32px;
+}
+
+/* Coloca los elementos del encabezado en una fila con separacion uniforme. */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Mantiene el logo y el texto de la marca alineados horizontalmente. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Define el tamaño, forma, fondo, alineacion y sombra del logo. */
+.logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), #00c8a0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 36px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+/* Elimina el margen superior del titulo y establece su tamaño. */
+h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+/* Separa el texto introductorio y lo muestra con el color secundario. */
+p.lead {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+/* Agrega una separacion superior y permite que la seccion use todo el ancho. */
+.hero {
+  margin-top: 28px;
+  width: 100%;
+}
+
+/* Aplica el fondo transparente, bordes redondeados y profundidad a las tarjetas. */
+.card {
+  background: linear-gradient(180deg, var(--glass), var(--glass-2));
+  border-radius: 14px;
+  padding: 20px;
+  color: #e6eef8;
+  box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Define el margen y tamaño del subtitulo dentro de la seccion introductoria. */
+.intro h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+/* Organiza los botones en fila y crea una separacion entre ellos. */
+.ctas {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Da forma, relleno y comportamiento visual a los enlaces convertidos en botones. */
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Resalta el boton principal con gradiente, negrita y sin borde. */
+.btn.primary {
+  background: linear-gradient(90deg, var(--accent), #00c8a0);
+  color: #06121a;
+  font-weight: 700;
+  border: none;
+}
+
+/* Aplica tamaño pequeno, color secundario y separacion al texto de metadatos. */
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+/* Crea una cuadricula adaptable con columnas de al menos 220 pixeles. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+/* Estiliza cada proyecto con relleno, bordes redondeados y fondo gradual. */
+.project {
+  padding: 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Define el margen y tamaño del titulo de cada proyecto. */
+.project h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+/* Elimina el margen del parrafo y lo muestra pequeno y secundario. */
+.project p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Separa el pie de pagina y distribuye su contenido a los extremos. */
+footer {
+  margin-top: 30px;
+  padding: 18px;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Mantiene el elemento hero al ancho completo en pantallas pequenas. */
+@media (max-width:880px) {
+  .hero { width: 100%; }
+}
+
+/* Coloca el canvas sobre toda la ventana sin interceptar clics. */
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.45;
+}
+
+/* Estiliza las notas pequenas con tamano reducido y color secundario. */
+.small-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Convierte el elemento chip en una etiqueta redondeada y compacta. */
+.chip {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.03);
+  font-size: 13px;
+}
+
+/* Oculta inicialmente el texto adicional de clase TC. */
+.TC { display: none; }
+
+/* Muestra TC cuando el usuario pasa el cursor sobre el enlace WC. */
+.BWC:has(a.WC:hover) > .TC { display: block; }
+
+/* Cambia a rojo el enlace WC mientras el cursor permanece sobre el. */
+.WC:hover { color: red; }
