@@ -32,4 +32,5 @@
     .bg-canvas{position:fixed;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0.45}
     .small-note{font-size:13px;color:var(--muted)}
     .chip{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:13px}
-	.TC{display:none;} .BWC:has(a.WC:target)>.TC{display:block;} 
+	.TC{display:none;} .BWC:has(a.WC:hover)>.TC{display:block;} 
+	.WC:hover{color:red;}
